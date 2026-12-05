@@ -1,0 +1,38 @@
+name: iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Xcode
+        run: xcodebuild -version
+
+      - name: Buscar proyecto Xcode
+        run: |
+          echo "Buscando proyecto..."
+
+          PROJECT=$(find . -name "ThreeOneOSFive.xcodeproj" -type d | head -n 1)
+
+          if [ -z "$PROJECT" ]; then
+            echo "ERROR: No se encontró el proyecto Xcode"
+            find . -maxdepth 4 -type d
+            exit 1
+          fi
+
+          echo "Proyecto encontrado: $PROJECT"
+          echo "PROJECT_PATH=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Verificar proyecto
+        run: |
+          test -d "$PROJECT_PATH"
+          echo "Proyecto encontrado correctamente"
