@@ -1,0 +1,27 @@
+name: iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Xcode
+        run: xcodebuild -version
+
+      - name: Mostrar proyectos disponibles
+        run: |
+          find . -name "*.xcodeproj" -maxdepth 4
+
+      - name: Comprobar proyecto
+        run: |
+          test -d ThreeOneOSFive.xcodeproj
+          echo "Proyecto Xcode encontrado"
